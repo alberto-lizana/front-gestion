@@ -13,7 +13,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const peticion =
     token && esApiPropia && !esLogin
-      ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+      ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) // Utilizo clone dado que las peticiones HTTP en Angular son INMUTABLES
       : req;
 
   return next(peticion).pipe(

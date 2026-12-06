@@ -32,7 +32,7 @@ export class Productos {
   readonly productoSeleccionado = signal<ProductoResponse | null>(null);
 
   readonly tamaniosDisponibles = [5, 10, 20, 50];
-  readonly tamanio = signal(10);
+  readonly tamanio = signal(5);
 
   readonly pagina = signal<Pagina<ProductoResponse> | null>(null);
   readonly cargando = signal(false);
@@ -47,20 +47,24 @@ export class Productos {
     { campo: 'fechaCreacion', titulo: 'Fecha de creación', tipo: 'fecha' },
   ];
 
-  readonly acciones: Accion[] = [
-    {
-      id: 'modificar',
-      titulo: 'Editar producto',
-      icono: 'bi bi-pencil',
-      clase: 'btn-outline-primary',
-    },
-    {
-      id: 'borrar',
-      titulo: 'Eliminar producto',
-      icono: 'bi bi-trash',
-      clase: 'btn-outline-danger',
-    },
-  ];
+  readonly acciones = computed<Accion[]>(() => {
+    if (!this.puedeGestionar()) return [];
+
+    return [
+      {
+        id: 'modificar',
+        titulo: 'Editar producto',
+        icono: 'bi bi-pencil',
+        clase: 'btn-outline-primary',
+      },
+      {
+        id: 'borrar',
+        titulo: 'Eliminar producto',
+        icono: 'bi bi-trash',
+        clase: 'btn-outline-danger',
+      },
+    ];
+  });
 
   obtenerTodos(): void {
     this.mostrarListado.set(true);

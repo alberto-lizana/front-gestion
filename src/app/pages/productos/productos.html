@@ -55,7 +55,7 @@
     <app-listado
       [columnas]="columnas"
       [datos]="pagina()?.contenido ?? []"
-      [acciones]="acciones"
+      [acciones]="acciones()"
       [cargando]="cargando()"
       [paginaActual]="pagina()?.paginaActual ?? 0"
       [totalPaginas]="pagina()?.totalPaginas ?? 1"

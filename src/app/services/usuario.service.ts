@@ -12,9 +12,9 @@ export class UsuarioService {
     return this.http.post<UsuarioResponse>(`${environment.apiUrl}/usuario/crear`, usuario);
   }
 
-    obtenerPerfil() {
+  obtenerPerfil() {
     return this.http.get<UsuarioResponse>(
         `${environment.apiUrl}/usuario/perfil`
     );
-    }
+  }
 }

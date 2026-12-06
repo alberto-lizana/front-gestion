@@ -6,19 +6,26 @@ import { environment } from '../../environments/environment';
 import { JwtPayload } from '../interfaces/jwt-payload';
 import { LoginRequest } from '../interfaces/login-request';
 import { LoginResponse } from '../interfaces/login-response';
+import { RecuperarPasswordRequest } from '../interfaces/recuperar-password-request ';
+import { CodigoRecuperarResponse } from '../interfaces/codigo-recuperar-response';
+import { RestablecerPasswordRequest } from '../interfaces/restablecer-password-request';
+import { ROLES } from '../interfaces/roles';
 
 const TOKEN_KEY = 'token';
 
-function decodeJwt(token: string | null): JwtPayload | null {
+export function decodeJwt(token: string | null): JwtPayload | null {
   if (!token) return null;
+
   try {
     const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+
     const json = decodeURIComponent(
       atob(base64)
         .split('')
         .map((c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'))
         .join('')
     );
+
     return JSON.parse(json) as JwtPayload;
   } catch {
     return null;
@@ -61,4 +68,17 @@ export class AuthService {
   hasAnyRole(...roles: string[]): boolean {
     return roles.some((r) => this.roles().includes(r));
   }
+
+  esAdmin(): boolean {
+      return this.hasAnyRole(ROLES.ADMIN);
+  }
+
+  recuperarPassword(request: RecuperarPasswordRequest) {
+    return this.http.post<CodigoRecuperarResponse>(`${environment.apiUrl}/auth/recuperar`, request);
+  }
+
+  restablecerPassword(request: RestablecerPasswordRequest) {
+    return this.http.post<void>(`${environment.apiUrl}/auth/restablecer`, request);
+  }
+
 }
