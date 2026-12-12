@@ -21,6 +21,11 @@ export class Listado<T extends object> {
   readonly cambiarPagina = output<number>();
   readonly ejecutarAccion = output<{ accionId: string; fila: T }>();
 
+  // split('.') convierte 'categoria.nombre' en ['categoria', 'nombre'].
+  // reduce parte con obj = fila (2º argumento) y, en cada vuelta, entra un nivel:
+  // vuelta 1: obj = fila            → devuelve fila.categoria
+  // vuelta 2: obj = fila.categoria  → devuelve fila.categoria.nombre
+  // Si algún nivel es null/undefined, ?. evita el error y el resultado final será null.
   valor(fila: T, columna: Columna): string | number | null {
     const resultado = columna.campo
       .split('.')

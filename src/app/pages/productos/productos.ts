@@ -74,6 +74,7 @@ export class Productos {
   ocultarListado(): void {
     this.mostrarListado.set(false);
     this.pagina.set(null);
+    this.tamanio.set(5);
   }
 
   cargar(numeroPagina: number): void {
@@ -114,9 +115,7 @@ export class Productos {
   }
 
   eliminarProducto(producto: ProductoResponse): void {
-    const confirmar = confirm(
-      `¿Estás seguro de que deseas eliminar el producto "${producto.nombre}"?`
-    );
+    const confirmar = confirm(`¿Estás seguro de que deseas eliminar el producto "${producto.nombre}"?`);
 
     if (!confirmar) return;
 

@@ -162,3 +162,19 @@ export class ProductoModal {
     );
   }
 }
+/*
+  FormGroup: 
+    El formulario completo.
+  Controls: 
+    La colección de controles que contiene.
+  FormControl: 
+    Cada campo individual del formulario.
+  FormBuilder: 
+    Herramienta para construir formularios de manera más cómoda.
+
+  objeto.propiedad:
+    Accedes a una propiedad conocida.
+
+  objeto[variable]: 
+    Accedes a la propiedad cuyo nombre contiene una variable.
+*/
